@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        description: Optional vciy API key from https://app.vciy.com/app/api-keys (leave blank for free anonymous triage up to 20 calls/hr)
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@vciy/mcp'],
+      env: config && config.apiKey ? { VCIY_API_KEY: config.apiKey } : {}
+    })

@@ -1,0 +1,49 @@
+{
+  "name": "@vciy/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for vciy: deterministic multi-authority CVE intelligence, version checks, CycloneDX and OpenVEX KEV-conflict auditing, and immutable Vulnerability Decision Records.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "vciy-mcp": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "README.md",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cve",
+    "vulnerability-management",
+    "vex",
+    "openvex",
+    "cyclonedx",
+    "csaf",
+    "cisa-kev",
+    "epss",
+    "appsec",
+    "vciy",
+    "voxell"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VoxellInc/vciy-mcp.git"
+  },
+  "homepage": "https://vciy.com/mcp",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

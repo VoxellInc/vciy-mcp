@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.vciy/mcp",
+  "description": "Deterministic CVE intelligence, version checks, CycloneDX/OpenVEX KEV audits, and immutable decision records.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/VoxellInc/vciy-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://vciy.com/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.vciy.com/api/v1/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@vciy/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VCIY_API_KEY",
+          "description": "Optional vciy API key from https://app.vciy.com/app/api-keys (omit for free anonymous CVE, version, and VEX triage up to 20 calls/hr; set for 100-1,000+ calls/hr and decision record minting).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
