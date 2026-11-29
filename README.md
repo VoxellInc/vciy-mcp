@@ -1,6 +1,6 @@
 # @vciy/mcp
 
-[![mcptry](https://mcptry.com/badge/ai.voxell/vciy.svg)](https://mcptry.com/servers/ai.voxell/vciy)
+[![mcptry](https://mcptry.com/badge/ai.voxell/vciy)](https://mcptry.com/servers/ai.voxell/vciy)
 
 Model Context Protocol (MCP) server for **[vciy](https://vciy.com/mcp)**: deterministic multi-authority CVE facts, version range checks, CycloneDX/OpenVEX/CSAF KEV-conflict auditing, and immutable Vulnerability Decision Records (VDRs).
 
