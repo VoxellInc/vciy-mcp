@@ -1,6 +1,6 @@
 {
   "name": "@vciy/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for vciy: deterministic multi-authority CVE intelligence, version checks, CycloneDX and OpenVEX KEV-conflict auditing, and immutable Vulnerability Decision Records.",
   "mcpName": "ai.voxell/vciy",
   "license": "Apache-2.0",

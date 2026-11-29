@@ -1,5 +1,7 @@
 # @vciy/mcp
 
+[![mcptry](https://mcptry.com/badge/ai.voxell/vciy.svg)](https://mcptry.com/servers/ai.voxell/vciy)
+
 Model Context Protocol (MCP) server for **[vciy](https://vciy.com/mcp)**: deterministic multi-authority CVE facts, version range checks, CycloneDX/OpenVEX/CSAF KEV-conflict auditing, and immutable Vulnerability Decision Records (VDRs).
 
 Works immediately with **no API key** for initial CVE, version, and VEX triage (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys) for 100 calls/hour and up to 100 decision records, or upgrade to **Practitioner ($20/month)** at [vciy.com/pricing](https://vciy.com/pricing) for 1,000 calls/hour, unlimited decision records, and batch VEX minting.
