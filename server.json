@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.voxell/vciy",
-  "title": "vciy CVE & VEX Intelligence",
-  "description": "Deterministic CVE facts, version checks, CycloneDX/OpenVEX KEV audits, and decision records.",
-  "version": "0.1.1",
+  "title": "vciy & Vesper Sovereign AI (CVE, Scanner Crusher, Patch Audit & VEX)",
+  "description": "Crush Trivy/Grype/SARIF noise, audit upstream CVE fix commits, verify exact versions, gate OpenVEX/CycloneDX against CISA KEV, and mint decision records.",
+  "version": "0.2.0",
   "icons": [
     {
       "src": "https://vciy.com/favicon.svg",
@@ -28,7 +28,7 @@
     {
       "registryType": "npm",
       "identifier": "@vciy/mcp",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },

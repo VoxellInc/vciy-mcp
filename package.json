@@ -1,12 +1,12 @@
 {
   "name": "@vciy/mcp",
-  "version": "0.1.1",
-  "description": "MCP server for vciy: deterministic multi-authority CVE intelligence, version checks, CycloneDX and OpenVEX KEV-conflict auditing, and immutable Vulnerability Decision Records.",
+  "version": "0.2.0",
+  "description": "MCP server for vciy and Vesper Sovereign AI: crush Trivy/Grype/SARIF scanner noise, audit upstream CVE fix commits, check exact versions, audit CycloneDX/OpenVEX against CISA KEV, and mint Vulnerability Decision Records.",
   "mcpName": "ai.voxell/vciy",
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
-    "vciy-mcp": "dist/src/cli.js"
+    "vciy-mcp": "./dist/src/cli.js"
   },
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -18,9 +18,6 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
@@ -30,6 +27,10 @@
     "mcp",
     "model-context-protocol",
     "cve",
+    "vesper",
+    "trivy",
+    "grype",
+    "sarif",
     "vulnerability-management",
     "vex",
     "openvex",
@@ -43,10 +44,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/VoxellInc/vciy-mcp.git"
+    "url": "https://github.com/VoxellInc/vciy-mcp.git"
   },
   "homepage": "https://vciy.com/mcp",
-  "bugs": "https://github.com/VoxellInc/vciy-mcp/issues",
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.9.3"
