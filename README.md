@@ -1,5 +1,7 @@
 # @vciy/mcp
 
+[![VoxellInc/vciy-mcp MCP server](https://glama.ai/mcp/servers/VoxellInc/vciy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VoxellInc/vciy-mcp)
+[![vciy MCP connector](https://glama.ai/mcp/connectors/ai.voxell/vciy/badges/score.svg)](https://glama.ai/mcp/connectors/ai.voxell/vciy)
 [![mcptry](https://mcptry.com/badge/ai.voxell/vciy)](https://mcptry.com/servers/ai.voxell/vciy)
 [![vciy VEX audit](https://app.vciy.com/api/v1/badge/vex?status=pass)](https://vciy.com/vex)
 [![vciy CISA KEV](https://app.vciy.com/api/v1/badge/kev)](https://vciy.com/scoreboard)
