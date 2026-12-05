@@ -79,3 +79,17 @@ For stdio-only MCP clients (Node.js 20+):
 - Vulnerability Decision Records: [https://vciy.com/vdr](https://vciy.com/vdr)
 - Upstream Vulnerability Advisories: [https://vciy.com/advisories](https://vciy.com/advisories)
 - Disclosure & CNA Policy: [https://vciy.com/cna](https://vciy.com/cna)
+
+## Live Receipt Badges & Reference Surfaces
+
+Embed a live CISA KEV or per-CVE multi-authority badge in any repository `README.md` or `SECURITY.md`:
+
+```markdown
+[![vciy CISA KEV](https://app.vciy.com/api/v1/badge/kev)](https://vciy.com/kev)
+[![vciy VEX audit](https://app.vciy.com/api/v1/badge/vex?status=pass)](https://vciy.com/vex)
+```
+
+- [Live CISA KEV Catalog & Due Dates](https://vciy.com/kev)
+- [CISA BOD 26-04 Compliance Tracker](https://vciy.com/compliance/bod-26-04)
+- [Vulnerability Decision Records (VDR)](https://vciy.com/vdr)
+- [vciy Security Advisories](https://vciy.com/advisories) & [Practitioner Field Notes](https://vciy.com/articles)
