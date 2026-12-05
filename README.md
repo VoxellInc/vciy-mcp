@@ -8,7 +8,7 @@
 
 Model Context Protocol (MCP) server for **[vciy](https://vciy.com/mcp)** and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 410,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active CISA KEV items, and mint immutable Vulnerability Decision Records (VDRs).
 
-Works immediately with **no API key** for initial scanner crushing (5 runs/hour), patch audits (2 live audits/hour), and CVE/version/VEX lookups (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys) for 100 calls/hour and up to 100 decision records, or upgrade to **Practitioner ($20/month)** at [vciy.com/pricing](https://vciy.com/pricing) for fail-closed `.trivyignore.yaml` and OpenVEX exports, unlimited patch audits, 1,000 MCP calls/hour, and batch VEX minting.
+Works immediately with **no API key** for initial scanner crushing (5 runs/hour), patch audits (2 live audits/hour), and CVE/version/VEX lookups (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys) for 100 calls/hour and up to 100 decision records, or upgrade to **Practitioner ($200/month)** at [vciy.com/pricing](https://vciy.com/pricing) for fail-closed `.trivyignore.yaml` and OpenVEX exports, included automated code and patch verification with zero per-run fee, 1,000 MCP calls/hour, and batch VEX minting.
 
 ## Quick Start (Streamable HTTP, Zero Install)
 
@@ -64,13 +64,16 @@ For stdio-only MCP clients (Node.js 20+):
 | `vciy_check_version` | Optional | Exact product version range check against held CVE ranges (`affected`, `not-affected`, or `unknown`). Unknown beats a false clear on ambiguous data. |
 | `vciy_audit_vex` | Optional | Read-only audit of CycloneDX VEX (1.4-1.6), OpenVEX v0.2.0, and OASIS CSAF 2.0 JSON against live CISA KEV and NVD receipts. |
 | `vciy_mint_record` | `VCIY_API_KEY` | Freezes a single dated Vulnerability Decision Record in the vciy vault with today's NVD, KEV, and EPSS evidence pinned beside your rationale. |
-| `vciy_mint_vex_batch` | Practitioner (`$20/mo`) | Audits and batch-mints up to 50 CVEs from a VEX document in one idempotent call. Returns a free audit preview plus Guest Stripe Checkout link on Community. |
-| `vciy_stage_deep_code_check` | Any (`$49.99` / run) | Stages a one-time automated reachability and weakness-pattern verification run against your repo URL, commit, or call stack via Stripe Checkout. |
+| `vciy_mint_vex_batch` | Practitioner (`$200/mo`) | Audits and batch-mints up to 50 CVEs from a VEX document in one idempotent call. Returns a free audit preview plus Guest Stripe Checkout link on Community. |
+| `vciy_stage_deep_code_check` | Practitioner (`$200/mo`) | Runs automated Vesper Sovereign AI upstream fix-commit, sibling-handler, manifest, and static sink verification with zero per-run fee on Practitioner and above. |
 
 ## Links
 
 - Vesper Sovereign AI Workbench: [https://vciy.com/vesper](https://vciy.com/vesper)
 - MCP Documentation & Setup: [https://vciy.com/mcp](https://vciy.com/mcp)
+- MCP Registry Manifest: [https://app.vciy.com/.well-known/mcp/server.json](https://app.vciy.com/.well-known/mcp/server.json)
+- GitHub Action (`VoxellInc/vciy-action@v1`): [https://github.com/VoxellInc/vciy-action](https://github.com/VoxellInc/vciy-action)
+- Weekly Multi-Authority CVE Disagreements: [https://vciy.com/disagreements](https://vciy.com/disagreements)
 - Multi-Authority CVE & NVD Lag Scoreboard (CC-BY-4.0): [https://vciy.com/scoreboard](https://vciy.com/scoreboard)
 - VEX Audit & CI Gate: [https://vciy.com/vex](https://vciy.com/vex)
 - Vulnerability Decision Records: [https://vciy.com/vdr](https://vciy.com/vdr)
