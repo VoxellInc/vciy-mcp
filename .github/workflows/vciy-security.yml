@@ -1,0 +1,27 @@
+name: vciy-security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '15 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  vesper-vex-gate:
+    name: Vesper OpenVEX & KEV Receipt Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Audit OpenVEX & Multi-Authority CVE Receipts via vciy
+        uses: VoxellInc/vciy-action@v1
+        with:
+          vex-file: security/vciy-mcp.openvex.json
+          cves: CVE-2024-37890
+          fail-on-kev: 'true'
+          fail-on-unattributed: 'true'

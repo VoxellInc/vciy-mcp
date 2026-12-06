@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "@vciy/mcp: Model Context Protocol Server for vciy & Vesper Sovereign AI"
 message: "If you use @vciy/mcp in security automation, vulnerability research, or compliance workflows, please cite it using this metadata."
 type: software
-version: "0.2.0"
+version: "0.2.1"
 date-released: "2026-12-06"
 license: Apache-2.0
 url: "https://vciy.com/mcp"

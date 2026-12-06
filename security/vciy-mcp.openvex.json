@@ -1,0 +1,23 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/VoxellInc/vciy-mcp/security/openvex/2026-12-06",
+  "author": "Voxell, Inc. Security Team",
+  "role": "Document Creator",
+  "timestamp": "2026-12-06T22:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-37890"
+      },
+      "products": [
+        {
+          "@id": "pkg:npm/%40vciy/mcp@0.2.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "component_not_present",
+      "impact_statement": "@vciy/mcp has zero third-party runtime dependencies and uses Node.js built-in fetch and readline streams without ws."
+    }
+  ]
+}

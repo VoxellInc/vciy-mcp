@@ -3,6 +3,7 @@ import { createInterface } from "node:readline";
 
 export interface VciyMCPConfig {
   apiKey?: string;
+  zcAgentKey?: string;
   endpointUrl?: string;
   fetchImpl?: typeof fetch;
 }
@@ -11,11 +12,13 @@ const DEFAULT_ENDPOINT_URL = "https://app.vciy.com/api/v1/mcp";
 
 export class VciyMCPBridge {
   private readonly apiKey: string;
+  private readonly zcAgentKey: string;
   private readonly endpointUrl: string;
   private readonly fetchImpl: typeof fetch;
 
   constructor(cfg: VciyMCPConfig = {}) {
     this.apiKey = (cfg.apiKey ?? "").trim();
+    this.zcAgentKey = (cfg.zcAgentKey ?? "").trim();
     this.endpointUrl = (cfg.endpointUrl ?? DEFAULT_ENDPOINT_URL).trim();
     this.fetchImpl = cfg.fetchImpl ?? globalThis.fetch;
   }
@@ -29,10 +32,13 @@ export class VciyMCPBridge {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "User-Agent": "vciy-mcp/0.2.0 (+https://vciy.com/mcp)",
+      "User-Agent": "vciy-mcp/0.2.1 (+https://vciy.com/mcp)",
     };
     if (this.apiKey) {
       headers.Authorization = `Bearer ${this.apiKey}`;
+    }
+    if (this.zcAgentKey) {
+      headers["ZC-Agent-Authorization"] = `Bearer ${this.zcAgentKey}`;
     }
 
     let parsedId: unknown = null;

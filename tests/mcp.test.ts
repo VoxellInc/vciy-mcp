@@ -37,6 +37,25 @@ describe("VciyMCPBridge", () => {
     });
   });
 
+  it("forwards ZeroClick ZC-Agent-Authorization header when zcAgentKey is configured", async () => {
+    let seenZC = "";
+    const bridge = new VciyMCPBridge({
+      zcAgentKey: "vk_live_agent_999",
+      fetchImpl: async (_url, init) => {
+        const h = init?.headers as Record<string, string>;
+        seenZC = h["ZC-Agent-Authorization"] ?? "";
+        return new Response(
+          JSON.stringify({ jsonrpc: "2.0", id: 2, result: {} }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      },
+    });
+
+    const out = await bridge.forward('{"jsonrpc":"2.0","id":2,"method":"ping"}');
+    assert.equal(seenZC, "Bearer vk_live_agent_999");
+    assert.ok(out);
+  });
+
   it("drops 202 Accepted notification acknowledgements on stdio", async () => {
     const bridge = new VciyMCPBridge({
       fetchImpl: async () => new Response("", { status: 202 }),

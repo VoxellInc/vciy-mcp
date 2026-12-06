@@ -6,9 +6,9 @@
 [![vciy VEX audit](https://app.vciy.com/api/v1/badge/vex?status=pass)](https://vciy.com/vex)
 [![vciy CISA KEV](https://app.vciy.com/api/v1/badge/kev)](https://vciy.com/scoreboard)
 
-Model Context Protocol (MCP) server (`v0.2.0`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)** and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 410,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
+Model Context Protocol (MCP) server (`v0.2.1`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)** and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
 
-Works immediately with **no API key** for initial scanner crushing (5 runs/hour), patch audits (2 live audits/hour), and CVE/version/VEX lookups (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys), self-provision autonomously via [agents.vciy.com](https://agents.vciy.com/manifest.json), or upgrade to **Practitioner ($20/month or $200/year)** at [vciy.com/pricing](https://vciy.com/pricing) for fail-closed `.trivyignore.yaml` and OpenVEX exports, included automated code and patch verification with zero per-run fee, 1,000 MCP calls/hour, and batch VEX minting.
+Works immediately with **no API key** for initial scanner crushing (5 runs/hour), patch audits (2 live audits/hour), and CVE/version/VEX lookups (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys) (Community includes 1 stack and up to 5 decision records), self-provision autonomously via [agents.vciy.com](https://agents.vciy.com/manifest.json), or upgrade to **Practitioner ($20/month or $200/year)** at [vciy.com/pricing](https://vciy.com/pricing) for fail-closed `.trivyignore.yaml` and OpenVEX exports, included automated code and patch verification with zero per-run fee, 1,000 MCP calls/hour, and batch VEX minting.
 
 ## 1-Click & Zero-Install Remote Streamable HTTP MCP
 
@@ -44,7 +44,26 @@ claude mcp add --transport http vciy https://app.vciy.com/api/v1/mcp \
 }
 ```
 
-For authenticated vault minting and Practitioner batch endpoints, add `"headers": { "Authorization": "Bearer vk_..." }`.
+For authenticated vault minting and Practitioner batch endpoints, add `"headers": { "Authorization": "Bearer <key>" }` or `"headers": { "ZC-Agent-Authorization": "Bearer vk_..." }`.
+
+## Zero-Install Stdio Bridge (`npx -y github:VoxellInc/vciy-mcp`)
+
+For stdio-only MCP clients (Node.js 20+), run the prebuilt zero-dependency bridge directly from GitHub:
+
+```json
+{
+  "mcpServers": {
+    "vciy": {
+      "command": "npx",
+      "args": ["-y", "github:VoxellInc/vciy-mcp"],
+      "env": {
+        "VCIY_API_KEY": "optional-key-from-app.vciy.com",
+        "ZC_AGENT_KEY": "optional-vk-key-from-agents.vciy.com"
+      }
+    }
+  }
+}
+```
 
 ## Agentic Commerce: Autonomous Agent Storefront (`ZeroClick`)
 
@@ -54,24 +73,6 @@ Autonomous security, compliance, and remediation agents can discover Vesper plan
 - **Agent Storefront Guide (`llms.txt`):** [https://agents.vciy.com/llms.txt](https://agents.vciy.com/llms.txt)
 - **Plans:** **Community** (`1` stack, `1` seat, `5` decision records), **Practitioner** (`3` stacks, `3` seats, fail-closed `.trivyignore.yaml` & OpenVEX exports, batch VEX minting, included deep code verification), **Advisor** (`10` stacks, `5` seats), and **Custody** (unlimited stacks, `10` seats, auditor vault access), payable via `x402` (`USDC` on Base), `MPP`, Stripe Shared Payment Tokens (`spt_`), or hosted human checkout handoff (`{"checkout": true}`).
 - **Authorization Headers:** Pass `Authorization: Bearer <vk_key>` on standard REST and MCP calls. When answering a `402` purchase challenge where `Authorization` carries a payment credential (`spt_...`), send the agent access key in `ZC-Agent-Authorization: Bearer <vk_key>`.
-
-## Stdio Bridge (From Source, Node.js 20+)
-
-For legacy stdio-only MCP hosts that cannot speak Streamable HTTP directly, build the zero-dependency TypeScript stdio bridge in this repository (`npm ci && npm run build`) and point your client at `dist/src/cli.js`:
-
-```json
-{
-  "mcpServers": {
-    "vciy": {
-      "command": "node",
-      "args": ["/path/to/vciy-mcp/dist/src/cli.js"],
-      "env": {
-        "VCIY_API_KEY": "optional-key-from-app.vciy.com-or-agents.vciy.com"
-      }
-    }
-  }
-}
-```
 
 ## 9 MCP Tools Provided
 
@@ -87,6 +88,10 @@ For legacy stdio-only MCP hosts that cannot speak Streamable HTTP directly, buil
 | `vciy_mint_vex_batch` | Practitioner (`$20/mo`) | Audits and batch-mints up to 50 CVEs from a VEX document in one idempotent call. Returns a free audit preview plus checkout link on Community. |
 | `vciy_stage_deep_code_check` | Practitioner (`$20/mo`) | Runs automated [Vesper Sovereign AI](https://vciy.com/vesper) upstream fix-commit, sibling-handler, manifest, and static sink verification with zero per-run fee on Practitioner and above. |
 
+## Terms and reliance
+
+Informational only, not security advice. Verify with the vendor of the affected product before you act. Every tool result carries `terms_url` and `disclaimer`, both in its JSON text and in `_meta`, and JSON-RPC errors carry them in `error.data`. Use is subject to the [vciy Terms of Service](https://vciy.com/terms), and every web purchase asks you to agree to them before you pay. By calling the service, or continuing to use it, you accept the Terms on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. Pass `accept_terms` (the version, or `false` to refuse) as a tool argument; sending nothing is acceptance by continued use.
+
 ## Intelligence Surfaces, Compliance Trackers & Companion MCP
 
 - **Vesper Sovereign AI Workbench:** [https://vciy.com/vesper](https://vciy.com/vesper)
@@ -99,15 +104,6 @@ For legacy stdio-only MCP hosts that cannot speak Streamable HTTP directly, buil
 - **GitHub Action (`VoxellInc/vciy-action@v1`):** [https://github.com/VoxellInc/vciy-action](https://github.com/VoxellInc/vciy-action)
 - **Companion Verified Docs & Contradiction MCP (`ai.voxell/forge`):** [Voxell Forge](https://voxell.ai/forge/) ([`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp), storefront [agents.voxell.ai](https://agents.voxell.ai/llms.txt))
 
-## Live Receipt Badges
-
-Embed a live CISA KEV or VEX receipt badge in any repository `README.md` or `SECURITY.md`:
-
-```markdown
-[![vciy CISA KEV](https://app.vciy.com/api/v1/badge/kev)](https://vciy.com/kev)
-[![vciy VEX audit](https://app.vciy.com/api/v1/badge/vex?status=pass)](https://vciy.com/vex)
-```
-
 ## Citation & License
 
-Cite via [`CITATION.cff`](CITATION.cff). Apache-2.0 License. Copyright (c) 2026 Voxell, Inc.
+Apache-2.0 License. Copyright (c) 2026 Voxell, Inc.
