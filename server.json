@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.voxell/vciy",
   "title": "vciy & Vesper Sovereign AI (CVE, Scanner Crusher, Patch Audit & VEX)",
-  "description": "Crush Trivy/Grype/SARIF noise, audit upstream CVE fix commits, verify exact versions, gate OpenVEX/CycloneDX against CISA KEV, and mint decision records.",
+  "description": "Scanner crusher, CVE fix-commit patch audits, version checks, KEV VEX gates, and VDRs.",
   "version": "0.2.0",
   "icons": [
     {
@@ -22,24 +22,6 @@
     {
       "type": "streamable-http",
       "url": "https://app.vciy.com/api/v1/mcp"
-    }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "@vciy/mcp",
-      "version": "0.2.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "VCIY_API_KEY",
-          "description": "Optional vciy API key from https://app.vciy.com/app/api-keys (omit for free anonymous triage).",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
     }
   ]
 }

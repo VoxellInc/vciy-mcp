@@ -13,7 +13,11 @@
   "files": [
     "dist/src",
     "README.md",
-    "server.json"
+    "SKILL.md",
+    "CITATION.cff",
+    "server.json",
+    "glama.json",
+    "smithery.yaml"
   ],
   "engines": {
     "node": ">=20.0.0"
