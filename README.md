@@ -3,6 +3,7 @@
 [![VoxellInc/vciy-mcp MCP server](https://glama.ai/mcp/servers/VoxellInc/vciy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VoxellInc/vciy-mcp)
 [![vciy MCP connector](https://glama.ai/mcp/connectors/ai.voxell/vciy/badges/score.svg)](https://glama.ai/mcp/connectors/ai.voxell/vciy)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fvciy-0d6b4a)](https://registry.modelcontextprotocol.io)
+[![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/vciy-mcp.svg)](https://voxell.ai/audit/)
 [![vciy VEX audit](https://app.vciy.com/api/v1/badge/vex?status=pass)](https://vciy.com/vex)
 [![vciy CISA KEV](https://app.vciy.com/api/v1/badge/kev)](https://vciy.com/scoreboard)
 
@@ -102,7 +103,8 @@ Informational only, not security advice. Verify with the vendor of the affected 
 - **Weekly Multi-Authority CVE Disagreements:** [https://vciy.com/disagreements](https://vciy.com/disagreements)
 - **CycloneDX / OpenVEX Audit Gate & BOD 26-04 Tracker:** [https://vciy.com/vex](https://vciy.com/vex) | [https://vciy.com/compliance/bod-26-04](https://vciy.com/compliance/bod-26-04)
 - **GitHub Action (`VoxellInc/vciy-action@v1`):** [https://github.com/VoxellInc/vciy-action](https://github.com/VoxellInc/vciy-action)
-- **Companion Verified Docs & Contradiction MCP (`ai.voxell/forge`):** [Voxell Forge](https://voxell.ai/forge/) ([`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp), storefront [agents.voxell.ai](https://agents.voxell.ai/llms.txt))
+- **Open Engineering & MCP Hub:** [https://voxellinc.github.io](https://voxellinc.github.io) | [Streamable HTTP MCP Setup](https://voxellinc.github.io/mcp/)
+- **Companion Verified Docs & Contradiction MCP (`ai.voxell/forge`):** [Voxell Forge](https://voxell.ai/forge/), [AI Docs Truth Audit](https://voxell.ai/audit/), and [arXiv Retrieval Benchmark](https://voxell.ai/retrieval/arxiv-papers/) ([`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp), storefront [agents.voxell.ai](https://agents.voxell.ai/llms.txt))
 
 ## Citation & License
 
