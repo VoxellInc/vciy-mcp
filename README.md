@@ -4,8 +4,8 @@
 [![vciy MCP connector](https://glama.ai/mcp/connectors/ai.voxell/vciy/badges/score.svg)](https://glama.ai/mcp/connectors/ai.voxell/vciy)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fvciy-0d6b4a)](https://registry.modelcontextprotocol.io)
 [![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/vciy-mcp.svg)](https://voxell.ai/audit/)
-[![vciy VEX audit](https://app.vciy.com/api/v1/badge/vex?status=pass)](https://vciy.com/vex)
-[![vciy CISA KEV](https://app.vciy.com/api/v1/badge/kev)](https://vciy.com/scoreboard)
+[![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
+[![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
 Model Context Protocol (MCP) server (`v0.2.1`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)** and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
 
@@ -97,6 +97,8 @@ Informational only, not security advice. Verify with the vendor of the affected 
 
 - **Vesper Sovereign AI Workbench:** [https://vciy.com/vesper](https://vciy.com/vesper)
 - **Vulnerability Decision Records (VDR):** [https://vciy.com/vdr](https://vciy.com/vdr)
+- **Frontier LLM CVE, CISA KEV & OpenVEX Safety Leaderboard:** [https://vciy.com/leaderboard](https://vciy.com/leaderboard) ([machine-readable `leaderboard.md`](https://vciy.com/leaderboard.md))
+- **Client-Side WebCrypto OpenVEX, CycloneDX & SHA-256 Receipt Verifier:** [https://vciy.com/verify](https://vciy.com/verify) ([`verify.md`](https://vciy.com/verify.md))
 - **Live CISA KEV Catalog & 2026 Additions:** [https://vciy.com/kev](https://vciy.com/kev) | [https://vciy.com/kev/2026](https://vciy.com/kev/2026)
 - **Multi-Authority CVE & NVD Lag Scoreboard (`CC-BY-4.0`):** [https://vciy.com/scoreboard](https://vciy.com/scoreboard)
 - **Practitioner Field Notes & Upstream Advisories:** [https://vciy.com/articles](https://vciy.com/articles) | [https://vciy.com/advisories](https://vciy.com/advisories)
@@ -104,7 +106,7 @@ Informational only, not security advice. Verify with the vendor of the affected 
 - **CycloneDX / OpenVEX Audit Gate & BOD 26-04 Tracker:** [https://vciy.com/vex](https://vciy.com/vex) | [https://vciy.com/compliance/bod-26-04](https://vciy.com/compliance/bod-26-04)
 - **GitHub Action (`VoxellInc/vciy-action@v1`):** [https://github.com/VoxellInc/vciy-action](https://github.com/VoxellInc/vciy-action)
 - **Open Engineering & MCP Hub:** [https://voxellinc.github.io](https://voxellinc.github.io) | [Streamable HTTP MCP Setup](https://voxellinc.github.io/mcp/)
-- **Companion Verified Docs & Contradiction MCP (`ai.voxell/forge`):** [Voxell Forge](https://voxell.ai/forge/), [AI Docs Truth Audit](https://voxell.ai/audit/), and [arXiv Retrieval Benchmark](https://voxell.ai/retrieval/arxiv-papers/) ([`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp), storefront [agents.voxell.ai](https://agents.voxell.ai/llms.txt))
+- **Companion Verified Docs & Contradiction MCP (`ai.voxell/forge`):** [Frontier Contradiction & MCP Leaderboard](https://voxell.ai/leaderboard/), [Voxell Forge](https://voxell.ai/forge/), [AI Docs Truth Audit](https://voxell.ai/audit/), and [arXiv Retrieval Benchmark](https://voxell.ai/retrieval/arxiv-papers/) ([`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp), storefront [agents.voxell.ai](https://agents.voxell.ai/llms.txt))
 
 ## Citation & License
 
