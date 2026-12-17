@@ -6,6 +6,8 @@
 [![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/vciy-mcp.svg)](https://voxell.ai/audit/)
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voxellinc-vciy-mcp-e73c7838/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voxellinc-vciy-mcp-e73c7838)
+
 
 Model Context Protocol (MCP) server (`v0.2.1`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)** and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
 
