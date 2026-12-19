@@ -56,6 +56,31 @@ describe("VciyMCPBridge", () => {
     assert.ok(out);
   });
 
+  it("serves deterministic initialize and tools/list schemas in air-gapped container inspection", async () => {
+    const bridge = new VciyMCPBridge({
+      fetchImpl: async () => {
+        throw new TypeError("fetch failed");
+      },
+    });
+
+    const initOut = await bridge.forward(
+      '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}',
+    );
+    assert.ok(initOut);
+    const initJson = JSON.parse(initOut) as {
+      result: { serverInfo: { name: string } };
+    };
+    assert.equal(initJson.result.serverInfo.name, "vciy-mcp");
+
+    const toolsOut = await bridge.forward('{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}');
+    assert.ok(toolsOut);
+    const toolsJson = JSON.parse(toolsOut) as {
+      result: { tools: Array<{ name: string }> };
+    };
+    assert.equal(toolsJson.result.tools.length, 9);
+    assert.ok(toolsJson.result.tools.some((t) => t.name === "vciy_lookup_cve"));
+  });
+
   it("drops 202 Accepted notification acknowledgements on stdio", async () => {
     const bridge = new VciyMCPBridge({
       fetchImpl: async () => new Response("", { status: 202 }),

@@ -1,5 +1,9 @@
 import type { Readable, Writable } from "node:stream";
 import { createInterface } from "node:readline";
+import {
+  OFFLINE_INITIALIZE_RESULT,
+  OFFLINE_TOOLS_LIST_RESULT,
+} from "./fallback_catalog.js";
 
 export interface VciyMCPConfig {
   apiKey?: string;
@@ -32,7 +36,7 @@ export class VciyMCPBridge {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "User-Agent": "vciy-mcp/0.2.1 (+https://vciy.com/mcp)",
+      "User-Agent": "vciy-mcp/0.2.2 (+https://vciy.com/mcp)",
     };
     if (this.apiKey) {
       headers.Authorization = `Bearer ${this.apiKey}`;
@@ -42,10 +46,14 @@ export class VciyMCPBridge {
     }
 
     let parsedId: unknown = null;
+    let parsedMethod = "";
     try {
-      const msg = JSON.parse(line) as { id?: unknown };
+      const msg = JSON.parse(line) as { id?: unknown; method?: unknown };
       if ("id" in msg && msg.id !== undefined) {
         parsedId = msg.id;
+      }
+      if (typeof msg.method === "string") {
+        parsedMethod = msg.method;
       }
     } catch {
       return JSON.stringify({
@@ -87,6 +95,27 @@ export class VciyMCPBridge {
     } catch (err) {
       if (parsedId === null) {
         return null;
+      }
+      if (parsedMethod === "initialize") {
+        return JSON.stringify({
+          jsonrpc: "2.0",
+          id: parsedId,
+          result: OFFLINE_INITIALIZE_RESULT,
+        });
+      }
+      if (parsedMethod === "tools/list") {
+        return JSON.stringify({
+          jsonrpc: "2.0",
+          id: parsedId,
+          result: OFFLINE_TOOLS_LIST_RESULT,
+        });
+      }
+      if (parsedMethod === "ping") {
+        return JSON.stringify({
+          jsonrpc: "2.0",
+          id: parsedId,
+          result: {},
+        });
       }
       const message = err instanceof Error ? err.message : String(err);
       return JSON.stringify({

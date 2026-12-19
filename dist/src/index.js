@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline";
+import { OFFLINE_INITIALIZE_RESULT, OFFLINE_TOOLS_LIST_RESULT, } from "./fallback_catalog.js";
 const DEFAULT_ENDPOINT_URL = "https://app.vciy.com/api/v1/mcp";
 export class VciyMCPBridge {
     apiKey;
@@ -19,7 +20,7 @@ export class VciyMCPBridge {
         const headers = {
             "Content-Type": "application/json",
             Accept: "application/json",
-            "User-Agent": "vciy-mcp/0.2.1 (+https://vciy.com/mcp)",
+            "User-Agent": "vciy-mcp/0.2.2 (+https://vciy.com/mcp)",
         };
         if (this.apiKey) {
             headers.Authorization = `Bearer ${this.apiKey}`;
@@ -28,10 +29,14 @@ export class VciyMCPBridge {
             headers["ZC-Agent-Authorization"] = `Bearer ${this.zcAgentKey}`;
         }
         let parsedId = null;
+        let parsedMethod = "";
         try {
             const msg = JSON.parse(line);
             if ("id" in msg && msg.id !== undefined) {
                 parsedId = msg.id;
+            }
+            if (typeof msg.method === "string") {
+                parsedMethod = msg.method;
             }
         }
         catch {
@@ -70,6 +75,27 @@ export class VciyMCPBridge {
         catch (err) {
             if (parsedId === null) {
                 return null;
+            }
+            if (parsedMethod === "initialize") {
+                return JSON.stringify({
+                    jsonrpc: "2.0",
+                    id: parsedId,
+                    result: OFFLINE_INITIALIZE_RESULT,
+                });
+            }
+            if (parsedMethod === "tools/list") {
+                return JSON.stringify({
+                    jsonrpc: "2.0",
+                    id: parsedId,
+                    result: OFFLINE_TOOLS_LIST_RESULT,
+                });
+            }
+            if (parsedMethod === "ping") {
+                return JSON.stringify({
+                    jsonrpc: "2.0",
+                    id: parsedId,
+                    result: {},
+                });
             }
             const message = err instanceof Error ? err.message : String(err);
             return JSON.stringify({

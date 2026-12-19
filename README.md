@@ -7,7 +7,7 @@
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
-Model Context Protocol (MCP) server (`v0.2.1`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)** and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
+Model Context Protocol (MCP) server (`v0.2.2`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)**, **[app.vciy.com](https://app.vciy.com/)**, and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
 
 Works immediately with **no API key** for initial scanner crushing (5 runs/hour), patch audits (2 live audits/hour), and CVE/version/VEX lookups (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys) (Community includes 1 stack and up to 5 decision records), self-provision autonomously via [agents.vciy.com](https://agents.vciy.com/manifest.json), or upgrade to **Practitioner ($20/month or $200/year)** at [vciy.com/pricing](https://vciy.com/pricing) for fail-closed `.trivyignore.yaml` and OpenVEX exports, included automated code and patch verification with zero per-run fee, 1,000 MCP calls/hour, and batch VEX minting.
 
@@ -47,7 +47,7 @@ claude mcp add --transport http vciy https://app.vciy.com/api/v1/mcp \
 
 For authenticated vault minting and Practitioner batch endpoints, add `"headers": { "Authorization": "Bearer <key>" }` or `"headers": { "ZC-Agent-Authorization": "Bearer vk_..." }`.
 
-## Zero-Install Stdio Bridge (`npx -y github:VoxellInc/vciy-mcp`)
+## Zero-Install Stdio Bridge (`npx -y github:VoxellInc/vciy-mcp`) & Docker
 
 For stdio-only MCP clients (Node.js 20+), run the prebuilt zero-dependency bridge directly from GitHub:
 
@@ -64,6 +64,13 @@ For stdio-only MCP clients (Node.js 20+), run the prebuilt zero-dependency bridg
     }
   }
 }
+```
+
+Or build and run the non-root container (`Dockerfile` + `glama.json` included for [Glama MCP inspection](https://glama.ai/mcp/servers/VoxellInc/vciy-mcp/score)):
+
+```bash
+docker build -t vciy-mcp .
+docker run --rm -i -e VCIY_API_KEY="$VCIY_API_KEY" vciy-mcp
 ```
 
 ## Agentic Commerce: Autonomous Agent Storefront (`ZeroClick`)
@@ -95,11 +102,13 @@ Informational only, not security advice. Verify with the vendor of the affected 
 
 ## Intelligence Surfaces, Compliance Trackers & Companion MCP
 
+- **VCIY MCP Hub & Interactive Console:** [https://vciy.com/mcp](https://vciy.com/mcp) | [https://app.vciy.com/](https://app.vciy.com/)
 - **Vesper Sovereign AI Workbench:** [https://vciy.com/vesper](https://vciy.com/vesper)
-- **Vulnerability Decision Records (VDR):** [https://vciy.com/vdr](https://vciy.com/vdr)
+- **Vulnerability Decision Records (VDR) & Trust Provenance:** [https://vciy.com/vdr](https://vciy.com/vdr) | [https://vciy.com/trust](https://vciy.com/trust)
 - **Frontier LLM CVE, CISA KEV & OpenVEX Safety Leaderboard:** [https://vciy.com/leaderboard](https://vciy.com/leaderboard) ([machine-readable `leaderboard.md`](https://vciy.com/leaderboard.md))
 - **Client-Side WebCrypto OpenVEX, CycloneDX & SHA-256 Receipt Verifier:** [https://vciy.com/verify](https://vciy.com/verify) ([`verify.md`](https://vciy.com/verify.md))
-- **Live CISA KEV Catalog & 2026 Additions:** [https://vciy.com/kev](https://vciy.com/kev) | [https://vciy.com/kev/2026](https://vciy.com/kev/2026)
+- **Live CISA KEV Catalog, This Week & 2026 Additions:** [https://vciy.com/kev](https://vciy.com/kev) | [https://vciy.com/kev/this-week](https://vciy.com/kev/this-week) | [https://vciy.com/kev/2026](https://vciy.com/kev/2026)
+- **Scanner Comparisons & Vendor KEV Hubs:** [Trivy & Grype Scanner Noise vs Vesper](https://vciy.com/compare/trivy-grype-scanner-noise-vs-vesper) | [Cisco KEV Patch Audit](https://vciy.com/compare/cisco-kev-patch-audit) ([Cisco](https://vciy.com/vendor/cisco)) | [Fortinet KEV Patch Triage](https://vciy.com/compare/fortinet-kev-patch-triage) ([Fortinet](https://vciy.com/vendor/fortinet)) | [Microsoft](https://vciy.com/vendor/microsoft)
 - **Multi-Authority CVE & NVD Lag Scoreboard (`CC-BY-4.0`):** [https://vciy.com/scoreboard](https://vciy.com/scoreboard)
 - **Practitioner Field Notes & Upstream Advisories:** [https://vciy.com/articles](https://vciy.com/articles) | [https://vciy.com/advisories](https://vciy.com/advisories)
 - **Weekly Multi-Authority CVE Disagreements:** [https://vciy.com/disagreements](https://vciy.com/disagreements)
