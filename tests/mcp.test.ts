@@ -100,4 +100,50 @@ describe("VciyMCPBridge", () => {
 
     assert.equal(collected, "");
   });
+
+  it("rejects malformed tools/call arguments locally with JSON-RPC -32602 before network dispatch", async () => {
+    let networkCalled = false;
+    const bridge = new VciyMCPBridge({
+      fetchImpl: async () => {
+        networkCalled = true;
+        return new Response("{}", { status: 200 });
+      },
+    });
+
+    const badExtra = await bridge.forward(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 10,
+        method: "tools/call",
+        params: {
+          name: "vciy_crush_scan",
+          arguments: { use_sample: true, extra_unknown: 1 },
+        },
+      }),
+    );
+    assert.equal(networkCalled, false);
+    assert.equal(JSON.parse(badExtra!).error.code, -32602);
+
+    const emptyScan = await bridge.forward(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 11,
+        method: "tools/call",
+        params: { name: "vciy_crush_scan", arguments: {} },
+      }),
+    );
+    assert.equal(networkCalled, false);
+    assert.equal(JSON.parse(emptyScan!).error.code, -32602);
+
+    const badPattern = await bridge.forward(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 12,
+        method: "tools/call",
+        params: { name: "vciy_lookup_cve", arguments: { cve: "NOT-A-CVE" } },
+      }),
+    );
+    assert.equal(networkCalled, false);
+    assert.equal(JSON.parse(badPattern!).error.code, -32602);
+  });
 });

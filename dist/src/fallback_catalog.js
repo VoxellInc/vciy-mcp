@@ -22,7 +22,7 @@ export const OFFLINE_INITIALIZE_RESULT = {
         ],
         "name": "vciy-mcp",
         "title": "vciy CVE & VEX Intelligence",
-        "version": "0.2.2"
+        "version": "0.2.3"
     }
 };
 export const OFFLINE_TOOLS_LIST_RESULT = {

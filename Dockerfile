@@ -11,7 +11,7 @@ LABEL org.opencontainers.image.title="vciy-mcp" \
       org.opencontainers.image.url="https://vciy.com/mcp" \
       org.opencontainers.image.documentation="https://vciy.com/api" \
       org.opencontainers.image.source="https://github.com/VoxellInc/vciy-mcp" \
-      org.opencontainers.image.version="0.2.2" \
+      org.opencontainers.image.version="0.2.3" \
       org.opencontainers.image.licenses="MIT"
 WORKDIR /app
 ENV NODE_ENV=production

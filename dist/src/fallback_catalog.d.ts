@@ -18,7 +18,7 @@ export declare const OFFLINE_INITIALIZE_RESULT: {
         }];
         readonly name: "vciy-mcp";
         readonly title: "vciy CVE & VEX Intelligence";
-        readonly version: "0.2.2";
+        readonly version: "0.2.3";
     };
 };
 export declare const OFFLINE_TOOLS_LIST_RESULT: {

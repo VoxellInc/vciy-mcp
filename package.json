@@ -1,6 +1,6 @@
 {
   "name": "@vciy/mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCP server for vciy and Vesper Sovereign AI: crush Trivy/Grype/SARIF scanner noise, audit upstream CVE fix commits, check exact versions, audit CycloneDX/OpenVEX against CISA KEV, and mint Vulnerability Decision Records.",
   "mcpName": "ai.voxell/vciy",
   "license": "Apache-2.0",
