@@ -499,6 +499,30 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
             "maxLength": 262144,
             "type": "string"
           },
+          "docs": {
+            "description": "Optional batch of repository policy, runbook, or handbook markdown files for multi-doc Contradiction X-Ray.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "description": "Document path, e.g. SECURITY.md.",
+                  "maxLength": 140,
+                  "type": "string"
+                },
+                "text": {
+                  "description": "Document markdown or plain text.",
+                  "maxLength": 262144,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "type": "array"
+          },
           "lockfile": {
             "description": "Optional dependency lockfile text.",
             "maxLength": 262144,

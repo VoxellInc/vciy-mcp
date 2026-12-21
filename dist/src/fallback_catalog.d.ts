@@ -423,6 +423,28 @@ export declare const OFFLINE_TOOLS_LIST_RESULT: {
                     readonly maxLength: 262144;
                     readonly type: "string";
                 };
+                readonly docs: {
+                    readonly description: "Optional batch of repository policy, runbook, or handbook markdown files for multi-doc Contradiction X-Ray.";
+                    readonly items: {
+                        readonly additionalProperties: false;
+                        readonly properties: {
+                            readonly path: {
+                                readonly description: "Document path, e.g. SECURITY.md.";
+                                readonly maxLength: 140;
+                                readonly type: "string";
+                            };
+                            readonly text: {
+                                readonly description: "Document markdown or plain text.";
+                                readonly maxLength: 262144;
+                                readonly type: "string";
+                            };
+                        };
+                        readonly required: readonly ["text"];
+                        readonly type: "object";
+                    };
+                    readonly maxItems: 50;
+                    readonly type: "array";
+                };
                 readonly lockfile: {
                     readonly description: "Optional dependency lockfile text.";
                     readonly maxLength: 262144;
