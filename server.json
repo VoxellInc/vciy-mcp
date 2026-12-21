@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.voxell/vciy",
-  "title": "vciy & Vesper Sovereign AI (CVE, Scanner Crusher, Patch Audit & VEX)",
-  "description": "Scanner crusher, CVE fix-commit patch audits, version checks, KEV VEX gates, and VDRs.",
-  "version": "0.2.3",
+  "title": "vciy CVE & VEX Intelligence",
+  "description": "Deterministic multi-authority CVE facts, version checks, scanner crushing, CycloneDX/OpenVEX KEV audits, upstream patch checks, and signed decision records.",
+  "version": "0.3.0",
   "icons": [
     {
       "src": "https://vciy.com/favicon.svg",
@@ -22,6 +22,36 @@
     {
       "type": "streamable-http",
       "url": "https://app.vciy.com/api/v1/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@vciy/mcp",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VCIY_API_KEY",
+          "description": "Optional vciy API key from https://app.vciy.com/app/api-keys (omit for free anonymous triage).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "ZC_AGENT_KEY",
+          "description": "Optional ZeroClick vk_ key from https://agents.vciy.com/manifest.json forwarded via ZC-Agent-Authorization.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "VCIY_CORPUS_KEY",
+          "description": "Optional persistent vciy_ck_ key for 12-month Durable Auto-RAG corpora forwarded via X-VCIY-Corpus-Key.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

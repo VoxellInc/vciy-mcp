@@ -77,7 +77,10 @@ describe("VciyMCPBridge", () => {
     const toolsJson = JSON.parse(toolsOut) as {
       result: { tools: Array<{ name: string }> };
     };
-    assert.equal(toolsJson.result.tools.length, 9);
+    assert.equal(toolsJson.result.tools.length, 12);
+    assert.ok(toolsJson.result.tools.some((t) => t.name === "vciy_scan_repo_or_lockfile"));
+    assert.ok(toolsJson.result.tools.some((t) => t.name === "vciy_ingest_corpus"));
+    assert.ok(toolsJson.result.tools.some((t) => t.name === "vciy_query_corpus"));
     assert.ok(toolsJson.result.tools.some((t) => t.name === "vciy_lookup_cve"));
   });
 

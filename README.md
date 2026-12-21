@@ -7,7 +7,7 @@
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
-Model Context Protocol (MCP) server (`v0.2.3`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)**, **[app.vciy.com](https://app.vciy.com/)**, and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
+Model Context Protocol (MCP) server (`v0.3.0`, registry ID `ai.voxell/vciy`) for **[vciy](https://vciy.com/mcp)**, **[app.vciy.com](https://app.vciy.com/)**, and **[Vesper Sovereign AI](https://vciy.com/vesper)**: crush Trivy, Grype, Snyk, and SARIF scanner dumps against 418,000+ dated multi-authority CVE receipts, audit upstream GitHub fix commits for unpatched sibling handlers, check exact product versions, gate CycloneDX/OpenVEX/CSAF against active [CISA KEV](https://vciy.com/kev) items, and mint immutable [Vulnerability Decision Records (VDRs)](https://vciy.com/vdr).
 
 Works immediately with **no API key** for initial scanner crushing (5 runs/hour), patch audits (2 live audits/hour), and CVE/version/VEX lookups (20 calls/hour per network). Add a free `VCIY_API_KEY` from [app.vciy.com/app/api-keys](https://app.vciy.com/app/api-keys) (Community includes 1 stack and up to 5 decision records), self-provision autonomously via [agents.vciy.com](https://agents.vciy.com/manifest.json), or upgrade to **Practitioner ($20/month or $200/year)** at [vciy.com/pricing](https://vciy.com/pricing) for fail-closed `.trivyignore.yaml` and OpenVEX exports, included automated code and patch verification with zero per-run fee, 1,000 MCP calls/hour, and batch VEX minting.
 
@@ -91,7 +91,7 @@ Autonomous security, compliance, and remediation agents can discover Vesper plan
 | `vciy_claim_status` | Optional | Poll a staged `claim_id` returned by `vciy_crush_scan` or `vciy_audit_patch` to pull unlocked `.trivyignore.yaml` and OpenVEX artifacts automatically after browser or agent unlock. |
 | `vciy_lookup_cve` | Optional | Multi-authority CVSS (CNA vs NVD vs secondary), CWE, [2026 CISA KEV](https://vciy.com/kev/2026) status and due date, FIRST EPSS score and percentile, public PoC count, affected ranges, fixed version, and dated source receipt URLs (`https://vciy.com/cve/CVE-...`). |
 | `vciy_check_version` | Optional | Exact product version range check against held CVE ranges (`affected`, `not-affected`, or `unknown`). Unknown beats a false clear on ambiguous data. |
-| `vciy_audit_vex` | Optional | Read-only audit of CycloneDX VEX (`1.4` to `1.6`), OpenVEX `v0.2.0`, and OASIS CSAF `2.0` JSON against live CISA KEV and NVD receipts. |
+| `vciy_audit_vex` | Optional | Read-only audit of CycloneDX VEX (`1.4` to `1.6`), OpenVEX `v0.3.0`, and OASIS CSAF `2.0` JSON against live CISA KEV and NVD receipts. |
 | `vciy_mint_record` | `VCIY_API_KEY` | Freezes a single dated [Vulnerability Decision Record](https://vciy.com/vdr) in the vciy vault with today's NVD, KEV, and EPSS evidence pinned beside your rationale. |
 | `vciy_mint_vex_batch` | Practitioner (`$20/mo`) | Audits and batch-mints up to 50 CVEs from a VEX document in one idempotent call. Returns a free audit preview plus checkout link on Community. |
 | `vciy_stage_deep_code_check` | Practitioner (`$20/mo`) | Runs automated [Vesper Sovereign AI](https://vciy.com/vesper) upstream fix-commit, sibling-handler, manifest, and static sink verification with zero per-run fee on Practitioner and above. |
@@ -120,3 +120,10 @@ Informational only, not security advice. Verify with the vendor of the affected 
 ## Citation & License
 
 Apache-2.0 License. Copyright (c) 2026 Voxell, Inc.
+
+## v0.3.0 Auto-RAG & Public Repo Scan Tools
+
+- `vciy_scan_repo_or_lockfile`: Scan a public GitHub repository (`owner/repo`) or raw lockfile against 381k+ dated CVE receipts and stage a free 72-hour Preon Auto-RAG preview.
+- `vciy_ingest_corpus`: Create a free 72-hour ephemeral Preon Auto-RAG + Contradiction X-Ray corpus or idempotently append CI docs to a `$49` 12-month corpus.
+- `vciy_query_corpus`: Run cited Preon `384d` + `r2-v4` retrieval and Contradiction X-Ray queries over an ephemeral or `$49` durable VDR corpus.
+- Gated MCP tools return `HTTP 200` (`isError: false`) structured claim cards (`action_required: "claim_or_counter_checkout"`) so coding agents hand off checkout URLs cleanly instead of crashing tool loops.

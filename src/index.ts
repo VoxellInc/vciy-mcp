@@ -36,7 +36,7 @@ export class VciyMCPBridge {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "User-Agent": "vciy-mcp/0.2.3 (+https://vciy.com/mcp)",
+      "User-Agent": "vciy-mcp/0.3.0 (+https://vciy.com/mcp)",
     };
     if (this.apiKey) {
       headers.Authorization = `Bearer ${this.apiKey}`;

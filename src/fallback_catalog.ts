@@ -8,21 +8,21 @@ export const OFFLINE_INITIALIZE_RESULT = {
       "listChanged": false
     }
   },
-  "instructions": "Deterministic CVE intelligence, version checks, CycloneDX/OpenVEX/CSAF KEV-conflict auditing, and immutable Vulnerability Decision Records (VDRs) by vciy (https://vciy.com). Unknown beats a false clear. Informational only, not security advice. Verify with the vendor of the affected product before you act.",
+  "instructions": "Deterministic CVE intelligence, version checks, CycloneDX/OpenVEX/CSAF KEV-conflict auditing, and immutable Vulnerability Decision Records (VDRs) by vciy (https://vciy.com). Unknown beats a false clear. Informational only, not security advice. Verify with the vendor of the affected product before you act. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
   "protocolVersion": "2025-03-26",
   "serverInfo": {
     "icons": [
       {
-        "src": "https://vciy.com/favicon.svg",
         "mimeType": "image/svg+xml",
         "sizes": [
           "any"
-        ]
+        ],
+        "src": "/favicon.svg"
       }
     ],
     "name": "vciy-mcp",
     "title": "vciy CVE & VEX Intelligence",
-    "version": "0.2.3"
+    "version": "0.3.0"
   }
 } as const;
 
@@ -33,8 +33,13 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
   },
   "tools": [
     {
-      "name": "vciy_lookup_cve",
-      "title": "Look Up Multi-Authority CVE Facts",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Look Up Multi-Authority CVE Facts"
+      },
       "description": "Look up dated, multi-authority facts for a CVE (CNA vs NVD vs secondary CVSS, CWE, CISA KEV status and due date, FIRST EPSS score and percentile, public PoC count, affected ranges, fixed version, and per-field source receipt URLs). By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -61,17 +66,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
-      "annotations": {
-        "title": "Look Up Multi-Authority CVE Facts",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "name": "vciy_lookup_cve",
+      "title": "Look Up Multi-Authority CVE Facts"
     },
     {
-      "name": "vciy_check_version",
-      "title": "Check Product Version Against CVE Ranges",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check Product Version Against CVE Ranges"
+      },
       "description": "Check whether a specific product version falls inside a CVE's held affected ranges. Enforces unknown-beats-a-false-clear: returns 'affected', 'not-affected', or 'unknown' with the matched range and fixed version. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -107,17 +112,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
-      "annotations": {
-        "title": "Check Product Version Against CVE Ranges",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "name": "vciy_check_version",
+      "title": "Check Product Version Against CVE Ranges"
     },
     {
-      "name": "vciy_audit_vex",
-      "title": "Audit CycloneDX, OpenVEX, or CSAF Against CISA KEV",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Audit CycloneDX, OpenVEX, or CSAF Against CISA KEV"
+      },
       "description": "Read-only audit of a CycloneDX VEX (1.4-1.6), OpenVEX v0.2.0, or OASIS CSAF 2.0 JSON document against live CISA KEV, NVD, and EPSS receipts. Flags KEV conflicts (claiming not_affected on an actively exploited KEV CVE) and missing human signer attribution. Stores nothing. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -144,17 +149,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
-      "annotations": {
-        "title": "Audit CycloneDX, OpenVEX, or CSAF Against CISA KEV",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "name": "vciy_audit_vex",
+      "title": "Audit CycloneDX, OpenVEX, or CSAF Against CISA KEV"
     },
     {
-      "name": "vciy_mint_record",
-      "title": "Mint Immutable Vulnerability Decision Record",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Mint Immutable Vulnerability Decision Record"
+      },
       "description": "Freeze a single immutable Vulnerability Decision Record (VDR) in the vciy vault with today's dated NVD, CISA KEV, and EPSS receipts pinned beside your rationale. Requires VCIY_API_KEY (free Community tier includes up to 5 lifetime; Practitioner at $20/mo is unlimited). By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -207,17 +212,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
-      "annotations": {
-        "title": "Mint Immutable Vulnerability Decision Record",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "name": "vciy_mint_record",
+      "title": "Mint Immutable Vulnerability Decision Record"
     },
     {
-      "name": "vciy_mint_vex_batch",
-      "title": "Audit and Batch-Mint Decision Records from VEX",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Audit and Batch-Mint Decision Records from VEX"
+      },
       "description": "Audit a CycloneDX VEX, OpenVEX, or CSAF document and batch-mint up to 50 immutable Vulnerability Decision Records in one call, returning proof URLs for every entry. Requires Practitioner ($20/mo) or higher; returns a free audit preview plus direct checkout link if called on Community. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -252,17 +257,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
-      "annotations": {
-        "title": "Audit and Batch-Mint Decision Records from VEX",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "name": "vciy_mint_vex_batch",
+      "title": "Audit and Batch-Mint Decision Records from VEX"
     },
     {
-      "name": "vciy_stage_deep_code_check",
-      "title": "Run Code & Patch Verification",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Run Code & Patch Verification"
+      },
       "description": "Run automated code, manifest, and upstream fix-commit verification for a CVE against your repository URL, commit, or snippet. Included on Practitioner ($20/mo) and above; returns an instant upgrade link when called on Community or without an API key. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -301,17 +306,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
-      "annotations": {
-        "title": "Run Code & Patch Verification",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
-      }
+      "name": "vciy_stage_deep_code_check",
+      "title": "Run Code & Patch Verification"
     },
     {
-      "name": "vciy_crush_scan",
-      "title": "Crush Trivy, Grype, SARIF, or SBOM Scanner Noise",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Crush Trivy, Grype, SARIF, or SBOM Scanner Noise"
+      },
       "description": "Evaluate Trivy, Grype, Snyk, SARIF 2.1.0, CycloneDX, OpenVEX, or CSV scanner findings against multi-authority CISA KEV, CNA, NVD, and FIRST EPSS receipts (5 free runs/hr). Returns the full category scoreboard, Vesper's verified 3-bullet executive brief, and the first 5 row rebuttals free; stages rows 6..N, fail-closed .trivyignore.yaml, and OpenVEX behind a 24h claim_url ($20/mo Practitioner). By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -335,17 +340,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         },
         "type": "object"
       },
-      "annotations": {
-        "title": "Crush Trivy, Grype, SARIF, or SBOM Scanner Noise",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "name": "vciy_crush_scan",
+      "title": "Crush Trivy, Grype, SARIF, or SBOM Scanner Noise"
     },
     {
-      "name": "vciy_audit_patch",
-      "title": "Audit Upstream GitHub Fix Commit or Repo for Sibling Bugs",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Audit Upstream GitHub Fix Commit or Repo for Sibling Bugs"
+      },
       "description": "Fetch an upstream GitHub commit/PR .patch, public repository lockfile, or code snippet and verify patch completeness and sibling-handler exposure against held CVE receipts (2 free live audits/hr; unlimited on Practitioner $20/mo). By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -377,17 +382,17 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         },
         "type": "object"
       },
-      "annotations": {
-        "title": "Audit Upstream GitHub Fix Commit or Repo for Sibling Bugs",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      }
+      "name": "vciy_audit_patch",
+      "title": "Audit Upstream GitHub Fix Commit or Repo for Sibling Bugs"
     },
     {
-      "name": "vciy_claim_status",
-      "title": "Poll Staged Vesper Claim Unlock & Pull Exports",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Poll Staged Vesper Claim Unlock & Pull Exports"
+      },
       "description": "Check whether a staged Vesper claim_id has been unlocked in the browser (or via Practitioner API key) and retrieve the unlocked .trivyignore.yaml, OpenVEX v0.2.0, and full row rebuttals. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
       "inputSchema": {
         "additionalProperties": false,
@@ -410,13 +415,169 @@ export const OFFLINE_TOOLS_LIST_RESULT = {
         ],
         "type": "object"
       },
+      "name": "vciy_claim_status",
+      "title": "Poll Staged Vesper Claim Unlock & Pull Exports"
+    },
+    {
       "annotations": {
-        "title": "Poll Staged Vesper Claim Unlock & Pull Exports",
-        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
-      }
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Scan Public GitHub Repo, Image Tag, or Lockfile"
+      },
+      "description": "Deterministic zero-key scan of a public GitHub repository URL, container image tag, or dependency lockfile against held CNA, NIST NVD, and CISA KEV version ranges. Returns placed findings, fail-closed .trivyignore.yaml preview with canonical receipt links, and a prefilled Counter claim link. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "accept_terms": {
+            "default": "continued_use",
+            "description": "Your answer to the Terms of Service (https://vciy.com/terms): 2026-12-05 accepts that version explicitly, false refuses and the call is not served, omitted means accepted by continued use.",
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "lockfile_name": {
+            "description": "Optional lockfile filename, e.g. package-lock.json, go.mod, requirements.txt, Cargo.lock.",
+            "maxLength": 120,
+            "type": "string"
+          },
+          "lockfile_text": {
+            "description": "Optional raw lockfile contents (up to 512 KB).",
+            "maxLength": 524288,
+            "type": "string"
+          },
+          "target": {
+            "description": "Optional github.com/{owner}/{repo} or {image}:{tag}.",
+            "maxLength": 240,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "vciy_scan_repo_or_lockfile",
+      "title": "Scan Public GitHub Repo, Image Tag, or Lockfile"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Ingest 72h Ephemeral or Durable Auto-RAG Corpus"
+      },
+      "description": "Zero-key 72-hour Ephemeral Auto-RAG ingest (or authenticated --append with VCIY_CORPUS_KEY) over repository security policies, manifests, and lockfiles. Runs Contradiction X-Ray against live CISA KEV and OTel attributes and returns a live MCP endpoint, preview URL, and $49 Keep Corpus checkout link. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "accept_terms": {
+            "default": "continued_use",
+            "description": "Your answer to the Terms of Service (https://vciy.com/terms): 2026-12-05 accepts that version explicitly, false refuses and the call is not served, omitted means accepted by continued use.",
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "commit_sha": {
+            "description": "Optional git commit SHA for idempotent CI --append.",
+            "maxLength": 96,
+            "type": "string"
+          },
+          "corpus_key": {
+            "description": "Optional persistent vciy_ck_... corpus key for durable --append.",
+            "maxLength": 128,
+            "type": "string"
+          },
+          "doc_path": {
+            "description": "Optional document filename, e.g. SECURITY.md.",
+            "maxLength": 140,
+            "type": "string"
+          },
+          "doc_text": {
+            "description": "Optional policy, runbook, or architecture markdown text.",
+            "maxLength": 262144,
+            "type": "string"
+          },
+          "lockfile": {
+            "description": "Optional dependency lockfile text.",
+            "maxLength": 262144,
+            "type": "string"
+          },
+          "otel_idents": {
+            "description": "Optional runtime OpenTelemetry service:version identities.",
+            "items": {
+              "maxLength": 160,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "type": "array"
+          },
+          "repo": {
+            "description": "Repository label or owner/repo.",
+            "maxLength": 160,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "vciy_ingest_corpus",
+      "title": "Ingest 72h Ephemeral or Durable Auto-RAG Corpus"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Ephemeral or Durable Auto-RAG VDR Corpus"
+      },
+      "description": "Run a cited RAG query over an ephemeral (preview_token) or durable (corpus_id / corpus_key) VDR corpus. Returns verbatim passages, CVE receipt URLs, Contradiction X-Ray flags, remaining query balance, and upgrade link. By calling this service, or continuing to use it, you accept the Terms of Service (version 2026-12-05, https://vciy.com/terms) on behalf of yourself and the person or organization you act for, and represent that you are authorized to do so. To say so explicitly send accept_terms=2026-12-05 (or the header VCIY-Accept-Terms). accept_terms=false refuses, and the call is not served. If you send nothing and proceed, acceptance is recorded as given by continued use.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "accept_terms": {
+            "default": "continued_use",
+            "description": "Your answer to the Terms of Service (https://vciy.com/terms): 2026-12-05 accepts that version explicitly, false refuses and the call is not served, omitted means accepted by continued use.",
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "corpus_id": {
+            "description": "Optional corpus identifier (arc_...).",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "corpus_key": {
+            "description": "Optional durable corpus key (vciy_ck_...).",
+            "maxLength": 128,
+            "type": "string"
+          },
+          "preview_token": {
+            "description": "Ephemeral or durable preview token (ar_...).",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "query": {
+            "description": "Natural-language question over indexed docs, manifests, and CVE receipts.",
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "top_k": {
+            "description": "Maximum passages to return (1 to 10).",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "vciy_query_corpus",
+      "title": "Query Ephemeral or Durable Auto-RAG VDR Corpus"
     }
   ]
 } as const;
