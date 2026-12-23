@@ -59,4 +59,4 @@ Autonomous security and compliance agents can self-provision access or generate 
 9. `vciy_stage_deep_code_check`: Run automated [Vesper Sovereign AI](https://vciy.com/vesper) upstream fix-commit, sibling-handler, manifest, and static sink verification.
 10. `vciy_scan_repo_or_lockfile`: Scan a public GitHub repository URL (`owner/repo`) or raw lockfile against 381k+ dated CVE receipts and stage a free 72-hour Preon Auto-RAG preview.
 11. `vciy_ingest_corpus`: Create a free 72-hour ephemeral Preon Auto-RAG + Contradiction X-Ray corpus or idempotently append CI docs to a `$49` 12-month corpus.
-12. `vciy_query_corpus`: Run cited Preon `384d` + `r2-v4` retrieval and Contradiction X-Ray queries over an ephemeral or `$49` durable VDR corpus.
+12. `vciy_query_corpus`: Run cited primary-source retrieval and Contradiction X-Ray queries over an ephemeral or `$49` durable VDR corpus.
