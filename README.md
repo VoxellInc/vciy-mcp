@@ -125,5 +125,5 @@ Apache-2.0 License. Copyright (c) 2026 Voxell, Inc.
 
 - `vciy_scan_repo_or_lockfile`: Scan a public GitHub repository (`owner/repo`) or raw lockfile against 381k+ dated CVE receipts and stage a free 72-hour Preon Auto-RAG preview.
 - `vciy_ingest_corpus`: Create a free 72-hour ephemeral Preon Auto-RAG + Contradiction X-Ray corpus or idempotently append CI docs to a `$49` 12-month corpus.
-- `vciy_query_corpus`: Run cited Preon `384d` + `r2-v4` retrieval and Contradiction X-Ray queries over an ephemeral or `$49` durable VDR corpus.
+- `vciy_query_corpus`: Run cited primary-source retrieval and Contradiction X-Ray queries over an ephemeral or `$49` durable VDR corpus.
 - Gated MCP tools return `HTTP 200` (`isError: false`) structured claim cards (`action_required: "claim_or_counter_checkout"`) so coding agents hand off checkout URLs cleanly instead of crashing tool loops.
